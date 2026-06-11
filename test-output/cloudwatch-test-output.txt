@@ -1,0 +1,19 @@
+# CloudWatch Test
+
+Role: ec2-s3-cloudwatch-role
+Policy attached: CloudWatchAgentServerPolicy
+
+# Verify policy is attached
+aws iam list-attached-role-policies --role-name ec2-s3-cloudwatch-role
+Output:
+{
+    "AttachedPolicies": [
+        {
+            "PolicyName": "CloudWatchAgentServerPolicy",
+            "PolicyArn": "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
+        }
+    ]
+}
+
+Result: SUCCESS - CloudWatch policy attached to role
+Note: Full CloudWatch logging would require CloudWatch Agent installation
